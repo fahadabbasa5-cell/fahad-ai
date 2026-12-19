@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Fahad AI Search Assistant</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--line:#263650;--text:#edf3ff;--muted:#a9b8ce;--accent:#61d5b0}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b1220,#14233b);color:var(--text);font:16px/1.5 system-ui,Arial,sans-serif}
+main{max-width:850px;margin:auto;padding:28px 16px 60px}.hero{text-align:center;padding:26px 8px 20px}
+.logo{font-size:40px}.hero h1{font-size:clamp(27px,6vw,42px);margin:8px 0}.hero p,.muted{color:var(--muted)}
+.panel{background:rgba(18,29,48,.96);border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 12px 30px #0003}
+label{display:block;font-weight:650;margin:12px 0 7px}input{width:100%;padding:14px;border-radius:12px;border:1px solid #3b506e;background:#0c1728;color:white;font-size:16px;outline:none}input:focus{border-color:var(--accent)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:13px}button,.linkbtn{border:0;border-radius:11px;padding:12px 15px;background:var(--accent);color:#08241c;font-weight:750;font-size:15px;cursor:pointer;text-decoration:none;display:inline-block}
+.secondary{background:#263b57;color:var(--text)}.small{font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.tile{border:1px solid var(--line);border-radius:14px;padding:15px;background:#0d192b}.tile h3{margin:0 0 5px;font-size:17px}
+.result{white-space:pre-wrap;color:#dce8fa;background:#0b1728;border-radius:12px;padding:14px;margin-top:14px;min-height:48px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="logo">🔎</div>
+    <h1>Fahad AI Search Assistant</h1>
+    <p>Find websites, explore topics, and run basic website checks.</p>
+  </header>
+
+  <section class="panel">
+    <h2>🌐 Website & topic finder</h2>
+    <label for="query">What do you want to find?</label>
+    <input id="query" placeholder="Example: free coding courses for beginners" />
+    <div class="actions">
+      <button onclick="searchWeb()">Search the web</button>
+      <button class="secondary" onclick="searchSites()">Find websites only</button>
+      <button class="secondary" onclick="searchVideos()">Find videos</button>
+    </div>
+    <p class="small">Searches open in a new tab using Google. Results and rankings are provided by Google, not this page.</p>
+  </section>
+
+  <section class="panel">
+    <h2>🛡️ Website checker</h2>
+    <label for="url">Paste a website address</label>
+    <input id="url" placeholder="https://example.com" inputmode="url" />
+    <div class="actions">
+      <button onclick="analyze()">Check website</button>
+      <button class="secondary" onclick="checkReputation()">Open safety check</button>
+    </div>
+    <div id="report" class="result" aria-live="polite">Your basic website report will appear here.</div>
+    <p class="small">This is a basic URL-format and HTTPS check, not a guarantee that a site is safe. Never enter passwords, payment details, or personal information on a site you do not trust.</p>
+  </section>
+
+  <section class="panel">
+    <h2>🧭 Useful search tools</h2>
+    <div class="grid">
+      <div class="tile"><h3>Google Search</h3><p class="small">Search general information and answers.</p><a class="linkbtn" href="https://www.google.com/" target="_blank" rel="noopener">Open Google</a></div>
+      <div class="tile"><h3>DuckDuckGo</h3><p class="small">Another web search option.</p><a class="linkbtn secondary" href="https://duckduckgo.com/" target="_blank" rel="noopener">Open DuckDuckGo</a></div>
+      <div class="tile"><h3>Google Safe Browsing</h3><p class="small">Learn about Google's site safety checking.</p><a class="linkbtn secondary" href="https://transparencyreport.google.com/safe-browsing/search" target="_blank" rel="noopener">Open safety report</a></div>
+      <div class="tile"><h3>WHOIS lookup</h3><p class="small">Look up public domain registration information.</p><a class="linkbtn secondary" href="https://lookup.icann.org/" target="_blank" rel="noopener">Open ICANN lookup</a></div>
+    </div>
+  </section>
+  <footer>Made as a beginner-friendly search dashboard. Internet access is needed for external searches.</footer>
+</main>
+<script>
+function val(id){return document.getElementById(id).value.trim()}
+function go(url){window.open(url,'_blank','noopener')}
+function searchWeb(){let q=val('query');if(!q)return alert('Please enter a topic first.');go('https://www.google.com/search?q='+encodeURIComponent(q))}
+function searchSites(){let q=val('query');if(!q)return alert('Please enter a topic first.');go('https://www.google.com/search?q='+encodeURIComponent(q+' websites'))}
+function searchVideos(){let q=val('query');if(!q)return alert('Please enter a topic first.');go('https://www.google.com/search?tbm=vid&q='+encodeURIComponent(q))}
+function getUrl(){
+ let raw=val('url'); if(!raw)throw new Error('Please paste a website address.');
+ let candidate=/^https?:\/\//i.test(raw)?raw:'https://'+raw;
+ let u;try{u=new URL(candidate)}catch(e){throw new Error('That address does not look valid. Check its spelling.')}
+ if(!u.hostname.includes('.'))throw new Error('Please enter a complete domain, such as example.com.');
+ return u;
+}
+function analyze(){
+ const out=document.getElementById('report');
+ try{
+  const u=getUrl(), secure=u.protocol==='https:';
+  out.textContent='Basic check for: '+u.hostname+'\n\n'+
+   'Address format: Looks valid\n'+
+   'Connection type: '+(secure?'HTTPS (encrypted connection)':'HTTP (not encrypted)')+'\n'+
+   'Domain: '+u.hostname+'\n\n'+
+   (secure?'HTTPS helps protect data while it travels, but it does not prove the website is honest or safe.':'Warning: this address uses HTTP. Avoid entering passwords or personal information.')+
+   '\n\nNext: use “Open safety check” and search for independent reviews. Check the exact spelling of the domain.';
+ }catch(e){out.textContent=e.message}
+}
+function checkReputation(){
+ try{const u=getUrl();go('https://transparencyreport.google.com/safe-browsing/search?url='+encodeURIComponent(u.href))}
+ catch(e){alert(e.message)}
+}
+document.getElementById('query').addEventListener('keydown',e=>{if(e.key==='Enter')searchWeb()});
+document.getElementById('url').addEventListener('keydown',e=>{if(e.key==='Enter')analyze()});
+</script>
+</body>
+</html>
