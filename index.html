@@ -40,9 +40,11 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 8px}
 <div class="tile"><h3>Google Safe Browsing</h3><p class="small">Look up Google's site safety information.</p><a class="btn secondary" href="https://transparencyreport.google.com/safe-browsing/search" target="_blank" rel="noopener">Open safety check</a></div>
 <div class="tile"><h3>ICANN WHOIS</h3><p class="small">View public domain registration details.</p><a class="btn secondary" href="https://lookup.icann.org/" target="_blank" rel="noopener">Open lookup</a></div>
 </div></section>
+<section class="panel"><div class="tag">Practice</div><h2>💡 HTML mini quiz</h2><p id="quiz">Which tag creates a link?</p><div class="actions"><button onclick="quizAnswer(0)">&lt;a&gt;</button><button class="secondary" onclick="quizAnswer(1)">&lt;p&gt;</button><button class="secondary" onclick="quizAnswer(2)">&lt;h1&gt;</button></div><p id="quizResult" class="result" aria-live="polite">Choose an answer.</p><button class="secondary" onclick="nextQuiz()">Next question</button></section>
 <footer>FAHAD AI · A learning project<br>AI chat, accounts and advanced checks require secure backend services and are not active yet.</footer>
 </main>
 <script>
+const quizItems=[['Which tag creates a link?',['<a>','<p>','<h1>'],0,'The a tag creates links.'],['Which language styles a web page?',['HTML','CSS','JavaScript'],1,'CSS controls presentation.'],['Which language adds interactivity?',['CSS','HTML','JavaScript'],2,'JavaScript adds interactive behavior.']];let qi=0;function quizAnswer(i){const q=quizItems[qi];document.getElementById('quizResult').textContent=(i===q[2]?'Correct! ':'Not quite. ')+q[3]}function nextQuiz(){qi=(qi+1)%quizItems.length;const q=quizItems[qi];document.getElementById('quiz').textContent=q[0];document.querySelectorAll('[onclick^="quizAnswer"]').forEach((b,i)=>b.textContent=q[1][i]);document.getElementById('quizResult').textContent='Choose an answer.'}
 function val(id){return document.getElementById(id).value.trim()}
 function go(url){window.open(url,'_blank','noopener')}
 function searchWeb(){let q=val('query');if(!q)return alert('Please enter a topic first.');go('https://www.google.com/search?q='+encodeURIComponent(q))}
