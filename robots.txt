@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://fahadabbasa5-cell.github.io/fahad-ai/sitemap.xml
