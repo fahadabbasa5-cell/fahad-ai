@@ -73,10 +73,7 @@ export default {
 
     try {
       const result = await env.AI.run(MODEL, {
-        messages: [
-          { role: "system", content: "You are FAHAD AI, a safe and helpful assistant. Match the user's language and explain simply." },
-          { role: "user", content: question }
-        ],
+        prompt,
         max_tokens: 700
       });
       const answer = result?.response || result?.output_text || result?.text ||
