@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "fahad-ai-chatbot",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-30",
+  "ai": {
+    "binding": "AI"
+  }
+}
